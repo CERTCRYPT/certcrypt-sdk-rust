@@ -1,0 +1,75 @@
+# CI for certcrypt-sdk-rust.
+#
+# It runs scripts/ci.sh, the same script as the pre-push hook: formatting,
+# clippy with warnings denied, the tests and the documentation with warnings
+# denied.
+#
+# THE CONFORMANCE CONTRACT IS REQUIRED. The test suites check the primitives
+# and artifacts against the published vectors in certcrypt-conformance, checked
+# out below as a sibling. The tests find it by walking up from the crate and
+# FAIL when it is absent: a parity test that cannot see the contract verifies
+# nothing.
+
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Rust ${{ matrix.rust }}
+    runs-on: ubuntu-latest
+
+    strategy:
+      fail-fast: false
+      matrix:
+        # The floor declared as rust-version in Cargo.toml, and current stable.
+        rust: ["1.87", "stable"]
+
+    steps:
+      - name: Check out the SDK
+        uses: actions/checkout@v4
+        with:
+          path: certcrypt-sdk-rust
+
+      # Cargo.toml builds the protocol crates from this sibling checkout
+      # ([patch.crates-io]).
+      - name: Check out the protocol crates
+        uses: actions/checkout@v4
+        with:
+          repository: CERTCRYPT/certcrypt-protocol-core
+          path: certcrypt-protocol-core
+
+      - name: Check out the conformance contract
+        uses: actions/checkout@v4
+        with:
+          repository: CERTCRYPT/certcrypt-conformance
+          path: certcrypt-conformance
+
+      - name: Install the Rust toolchain
+        run: |
+          rustup toolchain install ${{ matrix.rust }} --profile minimal --component rustfmt,clippy
+          rustup default ${{ matrix.rust }}
+
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            certcrypt-sdk-rust/target
+          key: cargo-${{ matrix.rust }}-${{ runner.os }}-${{ hashFiles('certcrypt-sdk-rust/Cargo.lock') }}
+          restore-keys: cargo-${{ matrix.rust }}-${{ runner.os }}-
+
+      - name: Formatting, clippy and tests
+        working-directory: certcrypt-sdk-rust
+        run: |
+          cargo fetch --locked
+          bash scripts/ci.sh

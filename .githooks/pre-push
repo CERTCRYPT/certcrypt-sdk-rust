@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+# Runs the repository checks before a push. Bypassing it is not supported: report
+# a false positive instead.
+set -euo pipefail
+cat >/dev/null   # the refs on stdin are not needed
+exec bash "$(git rev-parse --show-toplevel)/scripts/ci.sh"

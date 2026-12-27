@@ -1,0 +1,159 @@
+# Local, never-committed files
+# ·················
+*.autogen.*
+*.secrets.*
+*.local.*
+
+# Environment configuration
+# ·················
+.env
+.env.*
+!.env.example
+
+# Secrets / key material
+# ·················
+*.pem
+*.key
+*.p12
+*.pfx
+*.crt
+*.cer
+*.der
+*.jks
+*.keystore
+id_rsa*
+id_ed25519*
+
+# Version Control
+# ·················
+.git/
+.svn/
+.hg/
+.cvsignore
+
+# Python
+# ·················
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyo
+*.pyd
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.tox/
+.nox/
+.coverage
+.coverage.*
+htmlcov/
+.venv/
+venv/
+ENV/
+env/
+
+# Node / JavaScript
+# ·················
+node_modules/
+.next/
+out/
+output/
+.turbo/
+*.tsbuildinfo
+.eslintcache
+
+# Logs and runtime data
+# ·················
+logs/
+*.log
+debug.log
+hs_err_pid*
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+.pids
+*.pid
+*.seed
+*.pid.lock
+
+# Test coverage
+# ·················
+coverage/
+
+# Build outputs
+# ·················
+target/
+tmp/
+.tmp/
+bin/
+.apt_generated/
+.apt_generated_test/
+
+# OS-specific files
+# ·················
+*.tmp
+*.bak
+*.swp
+*.swo
+*~.nib
+.DS_Store
+local.properties
+Thumbs.db
+
+# IDE/editor files
+# ·················
+.vscode/
+.idea/
+*.iml
+*.ipr
+*.iws
+.project
+.classpath
+.settings/
+.metadata
+.loadpath
+.recommenders/
+.externalToolBuilders/
+.cproject
+*.launch
+.factorypath
+nbproject/
+.gradle/
+.m2/
+.pydevproject
+.tern-project
+.sublime-project
+.buildpath
+.springBeans
+.ptp-sync/
+.ptp-sync-folder
+.autotools
+.target
+.cache-main
+.scala_dependencies
+.worksheet
+
+# Rust (additional)
+# ·················
+Cargo.lock.bak
+**/*.rs.bk
+*.pdb
+.cargo/

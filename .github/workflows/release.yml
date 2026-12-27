@@ -1,0 +1,91 @@
+# Publishes certcrypt-sdk to crates.io when a version tag `v<version>` is pushed.
+#
+# Trusted publishing: crates.io accepts this workflow's short-lived OIDC
+# identity, so no crates.io token is stored in this repository or its settings.
+#
+# The full CI suite runs first, against this exact commit. The tag must equal
+# the version of the crate, the job waits for the approval of the `release`
+# environment, and a version already on crates.io is left untouched, so
+# re-running a release never publishes twice.
+
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  ci:
+    uses: ./.github/workflows/ci.yml
+
+  publish:
+    name: Publish to crates.io
+    needs: ci
+    runs-on: ubuntu-latest
+    environment: release
+    permissions:
+      id-token: write
+    env:
+      # Dependencies first.
+      CRATES: "certcrypt-sdk"
+      REPO_DIR: "certcrypt-sdk-rust"
+
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v4
+        with:
+          path: ${{ env.REPO_DIR }}
+
+      # Cargo.toml builds the protocol crates from this sibling checkout
+      # ([patch.crates-io]); cargo needs it to load the workspace. The published
+      # crate resolves them from crates.io.
+      - name: Check out the protocol crates
+        uses: actions/checkout@v4
+        with:
+          repository: CERTCRYPT/certcrypt-protocol-core
+          path: certcrypt-protocol-core
+
+      - name: Install the Rust toolchain
+        run: |
+          rustup toolchain install stable --profile minimal
+          rustup default stable
+
+      - name: The tag names the version of every crate
+        working-directory: ${{ env.REPO_DIR }}
+        run: |
+          for crate in $CRATES; do
+            version=$(cargo metadata --no-deps --format-version 1 \
+              | jq -r --arg n "$crate" '.packages[] | select(.name == $n) | .version')
+            if [ "v$version" != "$GITHUB_REF_NAME" ]; then
+              echo "::error::Tag $GITHUB_REF_NAME does not match $crate version ${version:-<missing>}"; exit 1
+            fi
+          done
+
+      - uses: rust-lang/crates-io-auth-action@v1
+        id: auth
+
+      - name: Publish what crates.io does not have yet
+        working-directory: ${{ env.REPO_DIR }}
+        env:
+          CARGO_REGISTRY_TOKEN: ${{ steps.auth.outputs.token }}
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          for crate in $CRATES; do
+            status=$(curl -s -o /dev/null -w '%{http_code}' \
+              -A "release-workflow (github.com/$GITHUB_REPOSITORY)" \
+              "https://crates.io/api/v1/crates/$crate/$version")
+            if [ "$status" = "200" ]; then
+              echo "$crate $version is already on crates.io; left untouched."
+            elif [ "$status" = "404" ]; then
+              cargo publish -p "$crate"
+            else
+              echo "::error::crates.io answered $status for $crate $version"; exit 1
+            fi
+          done

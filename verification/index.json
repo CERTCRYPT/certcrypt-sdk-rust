@@ -1,0 +1,249 @@
+{
+  "files": {
+    ".githooks/pre-push": {
+      "sha3_256": "85ba7bf46612910551ce1a67326b581cc460b2c2b48b0b1d380429c33d268506",
+      "certification": "2026-12-27T2024Z"
+    },
+    ".github/CODEOWNERS": {
+      "sha3_256": "7d0ada84d0092ba2067988989cfd6cc43f1ab127b08671553575cd43cd98fa18",
+      "certification": "2026-12-27T2024Z"
+    },
+    ".github/workflows/ci.yml": {
+      "sha3_256": "31c08a15472ad9f93f40faf718d580ba1054d9875e782e8757d110ce546bb25d",
+      "certification": "2026-12-27T2024Z"
+    },
+    ".github/workflows/release.yml": {
+      "sha3_256": "524de4f6ce39219f1f976bda46d4dae1144c07406f049afb972e2495884b1c1a",
+      "certification": "2026-12-27T2024Z"
+    },
+    ".gitignore": {
+      "sha3_256": "5274dfcc2ac946e003921f71315ea533e3ab81971fc6c08753265332337221c8",
+      "certification": "2026-12-27T2024Z"
+    },
+    "AGENTS.md": {
+      "sha3_256": "e7d94673ba343816318a413d3ef299a665f55afd6e6863735da25dc9544cf993",
+      "certification": "2026-12-27T2024Z"
+    },
+    "CHANGELOG.md": {
+      "sha3_256": "767078abc7d33ef6c2b856b0067e21cbcb66b719f05df4248eda1940884ca300",
+      "certification": "2026-12-27T2024Z"
+    },
+    "Cargo.lock": {
+      "sha3_256": "7c8ab8c061a88a3dc2a111f32a92066e5a0a4bc185fda3dc119f78df9dc0d018",
+      "certification": "2026-12-27T2024Z"
+    },
+    "Cargo.toml": {
+      "sha3_256": "35d73f3ec7f32938c375bfacf40372bab076f054b5b83db157f5ce47d4b77dae",
+      "certification": "2026-12-27T2024Z"
+    },
+    "LICENSE": {
+      "sha3_256": "781bb118a03ab698f629da9d9d2cb11112fbb43d8a0af960ad9c4942088ccdc7",
+      "certification": "2026-12-27T2024Z"
+    },
+    "README.md": {
+      "sha3_256": "4ba755633cfb24016aa2bcd46cd79aa4ecb831326e66eea864679f012e33ff4b",
+      "certification": "2026-12-27T2024Z"
+    },
+    "SECURITY.md": {
+      "sha3_256": "18cccc00562dfe70ddd427c1aff51e46bec0119a55d95f50907912f1ac822d4a",
+      "certification": "2026-12-27T2024Z"
+    },
+    "scripts/ci.sh": {
+      "sha3_256": "f77221137fde9e350880fe550ff2c0ccdc379b4b50af10072710fbe9f3b5a594",
+      "certification": "2026-12-27T2024Z"
+    },
+    "src/ai_decision.rs": {
+      "sha3_256": "4371d1c40a0a54e62305ff03b777482ea5663cd62294c0a72a6f4cd8a0ed2c1d",
+      "certification": "2026-12-27T2024Z"
+    },
+    "src/auth.rs": {
+      "sha3_256": "ed83ceb0867477d7e17bc213e83ca5ba7cf6bc82bc03347c6af5421bf09694e7",
+      "certification": "2026-12-27T2024Z"
+    },
+    "src/base_certificate.rs": {
+      "sha3_256": "7dc9565ac0edb72306593bcc84b887adde2b6a164f2b2554e9e95b53392065a8",
+      "certification": "2026-12-27T2024Z"
+    },
+    "src/capacity_evidence.rs": {
+      "sha3_256": "0f575bf2cb299f44a27afaf080a51ae707f9cc8a1f6d2efc35e28e31b1d629c4",
+      "certification": "2026-12-27T2024Z"
+    },
+    "src/client.rs": {
+      "sha3_256": "99225426dfe71cb62891e7d46253ad85fab7b9f22d9ef8202018b676ad81f610",
+      "certification": "2026-12-27T2024Z"
+    },
+    "src/collection_merkle.rs": {
+      "sha3_256": "dfa4c11d0596b49f5ae0c57a3bde09f2b074ccfbd75495b699fa977bf53e1d18",
+      "certification": "2026-12-27T2024Z"
+    },
+    "src/commitment_inclusion.rs": {
+      "sha3_256": "178efbf7912aed7b5c9967075bfd799cf82c5c816d7bce2f21157847d9802312",
+      "certification": "2026-12-27T2024Z"
+    },
+    "src/digest.rs": {
+      "sha3_256": "bcdb77a53bf9be317a0641a51f98a0e75db2399db8d2c503407c64e217fc6e5a",
+      "certification": "2026-12-27T2024Z"
+    },
+    "src/emission.rs": {
+      "sha3_256": "70dd509ebeb6a31e9919f1b441a1601c9a56b5991a4e6d8c559f1fec87e9fe31",
+      "certification": "2026-12-27T2024Z"
+    },
+    "src/issuance.rs": {
+      "sha3_256": "91cda0887afbc8e026829411fde4e524953afb73ba4770664e60eb956ec8b1db",
+      "certification": "2026-12-27T2024Z"
+    },
+    "src/issuer.rs": {
+      "sha3_256": "d6f2c8ef7c6e55e0ca577f5499c9c25cbec3099b1fc679d9fa957514f3e692a7",
+      "certification": "2026-12-27T2024Z"
+    },
+    "src/jcs.rs": {
+      "sha3_256": "628f84580f768f0b5aa6d1d3839477759e107770cf1fbdc8ee3cf2a24fb35aec",
+      "certification": "2026-12-27T2024Z"
+    },
+    "src/keys.rs": {
+      "sha3_256": "68d7feadbcc3ddaeb0ebe6aba48527eeb4a7ef6243c7f42ac0c1815455d22be3",
+      "certification": "2026-12-27T2024Z"
+    },
+    "src/lib.rs": {
+      "sha3_256": "99025b8e9281b84424ee78b82001b1cc6941f5d46fa7983ed12d8a1489bc84bb",
+      "certification": "2026-12-27T2024Z"
+    },
+    "src/random.rs": {
+      "sha3_256": "25a643b239d2842958d10ea42b5c460373fbe3c5b66f4ccbdf21ba5adf572e5d",
+      "certification": "2026-12-27T2024Z"
+    },
+    "src/random_tests.rs": {
+      "sha3_256": "eaf3414c6635df92f6aefeb6876dab68cf82fdd0655c7ba67f9ae5076087d155",
+      "certification": "2026-12-27T2024Z"
+    },
+    "src/retry.rs": {
+      "sha3_256": "e9cf2df1bcc338e5c29da9e6edc1327a52abab093cf5e8e5b9eabcafa04b2b62",
+      "certification": "2026-12-27T2024Z"
+    },
+    "src/rfc3339.rs": {
+      "sha3_256": "d1854bb1c863e73e752c39d4a437a1228cacd549250730e0267f7ca434fa4fde",
+      "certification": "2026-12-27T2024Z"
+    },
+    "src/rules.rs": {
+      "sha3_256": "cca8275783e9893ee39105d7db345226bafd75f175b9dee9522ab6d86237711e",
+      "certification": "2026-12-27T2024Z"
+    },
+    "src/stores.rs": {
+      "sha3_256": "3af8931392b5a8387d9079913d955d17df34c137baa4eda66596445615d3fefb",
+      "certification": "2026-12-27T2024Z"
+    },
+    "src/strict_json.rs": {
+      "sha3_256": "eddc4c1b34be4dbfa595763e627b79133150a5f6e59a9e16a4dce2dd1a042e05",
+      "certification": "2026-12-27T2024Z"
+    },
+    "src/subject.rs": {
+      "sha3_256": "e43b072850a59565ec2b0e863edce42c3e4679f89099d32ccfc424a5ce111a44",
+      "certification": "2026-12-27T2024Z"
+    },
+    "src/subject_preconditions.rs": {
+      "sha3_256": "10e0ae7f9e862a85f90bda3ed125bdd61a1fb1e103fca01922498571800a036a",
+      "certification": "2026-12-27T2024Z"
+    },
+    "src/wire.rs": {
+      "sha3_256": "26bc76fa8b22b1ebe78e98625fca0d7ad0cfdba3af961a1b997d678b192b913a",
+      "certification": "2026-12-27T2024Z"
+    },
+    "tests/artifact_shape_conformance.rs": {
+      "sha3_256": "4d7920085ca67c044510c014226a11a7d2ee83fb9abb387924ae0f9fe073f163",
+      "certification": "2026-12-27T2024Z"
+    },
+    "tests/base_certificate.rs": {
+      "sha3_256": "9e63d7a2b371837a2b4449ffcece65d15241ea1059090c18124dea75b4f57144",
+      "certification": "2026-12-27T2024Z"
+    },
+    "tests/client.rs": {
+      "sha3_256": "5079db961b87e0e1324e54256799e283985637c2451ceee7450ea6631ae3dac4",
+      "certification": "2026-12-27T2024Z"
+    },
+    "tests/coalescing.rs": {
+      "sha3_256": "dc1932bbb6294d6eedca0a85033599f9039ef5ea7e609a7035059383fd869f3d",
+      "certification": "2026-12-27T2024Z"
+    },
+    "tests/collection_merkle_conformance.rs": {
+      "sha3_256": "c77ddbbcc4ad8b2265000bddc8af943d602b9b8447b55677d5513f3b6cc90b91",
+      "certification": "2026-12-27T2024Z"
+    },
+    "tests/common/mod.rs": {
+      "sha3_256": "0952e93572aaec3a789b0721015cfc9eada22aa7885c8432bfaaa65badd10de0",
+      "certification": "2026-12-27T2024Z"
+    },
+    "tests/conformance_contract.rs": {
+      "sha3_256": "1c097f44bc8d0e082edf22553fc0ad98534c9e960a7c5bd4bcb2b063f235ec70",
+      "certification": "2026-12-27T2024Z"
+    },
+    "tests/conformance_coverage.rs": {
+      "sha3_256": "5708512ae68e4be663ec02b2dd70542703758437688530155f0de2d5b7140102",
+      "certification": "2026-12-27T2024Z"
+    },
+    "tests/evidence.rs": {
+      "sha3_256": "302453fc656ad679335637b7508e6a4f09bbf60e6428d95e5be5564ff2abe6cb",
+      "certification": "2026-12-27T2024Z"
+    },
+    "tests/inclusion-index.json": {
+      "sha3_256": "15460fd2d39276e309349b2168892e524dac8018e8f0e04618bae323492e3cf6",
+      "certification": "2026-12-27T2024Z"
+    },
+    "tests/issuance.json": {
+      "sha3_256": "d62b59327bd1ab95f0915f027cf003fb078891b37eea03560c9d6319b61b8e6f",
+      "certification": "2026-12-27T2024Z"
+    },
+    "tests/issuance.rs": {
+      "sha3_256": "af4e4fc2c0b484181226234f23ae25abd923637c0dfc5bb3d305a32bc5c19c46",
+      "certification": "2026-12-27T2024Z"
+    },
+    "tests/issue-answers.json": {
+      "sha3_256": "ed55eb711ead6c7bc90356a46d8b39a1ef4d27b4fc34b4b4f08e8487d43b2770",
+      "certification": "2026-12-27T2024Z"
+    },
+    "tests/issuer.rs": {
+      "sha3_256": "2e0b6e52b80ae1873a41a14e3b6ebe40b26a798eafe2b5e8e9d48b6ec8be8c65",
+      "certification": "2026-12-27T2024Z"
+    },
+    "tests/key_derivation_conformance.rs": {
+      "sha3_256": "1478f3143d5b242c2bf17ac5f7a6b81f50c1219a13dcdfd9448bb13d09242252",
+      "certification": "2026-12-27T2024Z"
+    },
+    "tests/pseudonym_keyset_conformance.rs": {
+      "sha3_256": "bf1ca8f30e425a5a261bba77b8dd27b4ff351c8bb525e74fea77cf91e85f1334",
+      "certification": "2026-12-27T2024Z"
+    },
+    "tests/public_types.rs": {
+      "sha3_256": "a3badbcfcc9d605ade221a3345120b10db5cead555bb297063b02ef29dabdf82",
+      "certification": "2026-12-27T2024Z"
+    },
+    "tests/readme_example.rs": {
+      "sha3_256": "cb3e078f4f23a97022331cb1a431288dce5a9b15e5f97a8e86aa311550e1af20",
+      "certification": "2026-12-27T2024Z"
+    },
+    "tests/signature_conformance.rs": {
+      "sha3_256": "beb2da633922b67c6ea95ddfbf13e36e96afdee668d03d31b06351c39509dc06",
+      "certification": "2026-12-27T2024Z"
+    },
+    "tests/strict_json_conformance.rs": {
+      "sha3_256": "fd5810df20da001e4d44773b04fa98df10f1af607466d4e1f4c6639fd548e7c0",
+      "certification": "2026-12-27T2024Z"
+    },
+    "tests/subject_conformance.rs": {
+      "sha3_256": "e81f28c042d123a6e4526a54c2e726ebf15073326e6b587cceb726b60c255836",
+      "certification": "2026-12-27T2024Z"
+    },
+    "tests/support/mod.rs": {
+      "sha3_256": "7e910ce5837c3ba27de3aad84a664fa6d9353e2b00c70511c87256863c29a41d",
+      "certification": "2026-12-27T2024Z"
+    }
+  },
+  "certifications": [
+    {
+      "id": "2026-12-27T2024Z",
+      "files": 59,
+      "subtree_root": "173748b43c7e2db82cbf5a4bb3652ab8c387220048ff8ced93d95d4bb8b01315"
+    }
+  ],
+  "repository": "certcrypt-sdk-rust",
+  "leaf_profile": "subject.binary/1"
+}

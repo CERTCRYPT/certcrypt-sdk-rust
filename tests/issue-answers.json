@@ -1,0 +1,167 @@
+{
+  "description": "Answers a node may give to POST /v1/issue, each delivered once as an HTTP 200 to a submit of `commitments` prepared commitments. The string \"$REQUEST_ID\" stands for the request id the client sent. `expect` is the outcome every client must report: `handles` (one handle per commitment, in order, with the operation ids listed and the upstream operation ids listed, null meaning none), `unknown` (the submission may have been accepted; the error carries what is needed to resend it unchanged) or `refused` (the node refused the whole request; the error says the request was sent and the outcome is known). Every handle a client returns must survive export, import and export again unchanged.",
+  "answers": [
+    {
+      "id": "accepted-one",
+      "commitments": 1,
+      "body": {"request_id": "$REQUEST_ID", "submission_set_id": "S1", "results": [{"commitment_index": 0, "operation_id": "op-1", "state": {"state": "accepted", "upstream_operation_id": "up-1"}}]},
+      "expect": {"outcome": "handles", "operation_ids": ["op-1"], "upstream_operation_ids": ["up-1"]}
+    },
+    {
+      "id": "accepted-two-out-of-order",
+      "commitments": 2,
+      "body": {"request_id": "$REQUEST_ID", "submission_set_id": "S1", "results": [{"commitment_index": 1, "operation_id": "op-2", "state": {"state": "accepted", "upstream_operation_id": "up-2"}}, {"commitment_index": 0, "operation_id": "op-1", "state": {"state": "accepted", "upstream_operation_id": "up-1"}}]},
+      "expect": {"outcome": "handles", "operation_ids": ["op-1", "op-2"], "upstream_operation_ids": ["up-1", "up-2"]}
+    },
+    {
+      "id": "upstream-operation-id-null",
+      "commitments": 1,
+      "body": {"request_id": "$REQUEST_ID", "results": [{"commitment_index": 0, "operation_id": "op-1", "state": {"state": "accepted", "upstream_operation_id": null}}]},
+      "expect": {"outcome": "handles", "operation_ids": ["op-1"], "upstream_operation_ids": [null]}
+    },
+    {
+      "id": "upstream-operation-id-absent",
+      "commitments": 1,
+      "body": {"request_id": "$REQUEST_ID", "results": [{"commitment_index": 0, "operation_id": "op-1", "state": {"state": "accepted"}}]},
+      "expect": {"outcome": "handles", "operation_ids": ["op-1"], "upstream_operation_ids": [null]}
+    },
+    {
+      "id": "upstream-operation-id-not-string",
+      "commitments": 1,
+      "body": {"request_id": "$REQUEST_ID", "results": [{"commitment_index": 0, "operation_id": "op-1", "state": {"state": "accepted", "upstream_operation_id": 42}}]},
+      "expect": {"outcome": "unknown"}
+    },
+    {
+      "id": "answer-for-another-request",
+      "commitments": 1,
+      "body": {"request_id": "OTHER", "results": [{"commitment_index": 0, "operation_id": "op-1", "state": {"state": "accepted", "upstream_operation_id": "up-1"}}]},
+      "expect": {"outcome": "unknown"}
+    },
+    {
+      "id": "answer-without-request-id",
+      "commitments": 1,
+      "body": {"results": [{"commitment_index": 0, "operation_id": "op-1", "state": {"state": "accepted", "upstream_operation_id": "up-1"}}]},
+      "expect": {"outcome": "unknown"}
+    },
+    {
+      "id": "request-id-not-string",
+      "commitments": 1,
+      "body": {"request_id": 7, "results": [{"commitment_index": 0, "operation_id": "op-1", "state": {"state": "accepted", "upstream_operation_id": "up-1"}}]},
+      "expect": {"outcome": "unknown"}
+    },
+    {
+      "id": "refusal-for-another-request",
+      "commitments": 1,
+      "body": {"request_id": "OTHER", "results": [], "state": {"state": "pre_evaluation_rejected", "reason_code": "x", "message": "y"}},
+      "expect": {"outcome": "unknown"}
+    },
+    {
+      "id": "duplicate-operation-id",
+      "commitments": 2,
+      "body": {"request_id": "$REQUEST_ID", "results": [{"commitment_index": 0, "operation_id": "op-1", "state": {"state": "accepted", "upstream_operation_id": "up-1"}}, {"commitment_index": 1, "operation_id": "op-1", "state": {"state": "accepted", "upstream_operation_id": "up-2"}}]},
+      "expect": {"outcome": "unknown"}
+    },
+    {
+      "id": "member-state-is-a-string",
+      "commitments": 1,
+      "body": {"request_id": "$REQUEST_ID", "results": [{"commitment_index": 0, "operation_id": "op-1", "state": "accepted"}]},
+      "expect": {"outcome": "unknown"}
+    },
+    {
+      "id": "index-out-of-range",
+      "commitments": 1,
+      "body": {"request_id": "$REQUEST_ID", "results": [{"commitment_index": 1, "operation_id": "op-1", "state": {"state": "accepted", "upstream_operation_id": "up-1"}}]},
+      "expect": {"outcome": "unknown"}
+    },
+    {
+      "id": "final-member-without-operation-id",
+      "commitments": 1,
+      "body": {"request_id": "$REQUEST_ID", "results": [{"commitment_index": 0, "state": {"state": "accepted", "upstream_operation_id": "up-1"}}]},
+      "expect": {"outcome": "unknown"}
+    },
+    {
+      "id": "submission-set-id-null",
+      "commitments": 1,
+      "body": {"request_id": "$REQUEST_ID", "submission_set_id": null, "results": [{"commitment_index": 0, "operation_id": "op-1", "state": {"state": "accepted", "upstream_operation_id": "up-1"}}]},
+      "expect": {"outcome": "handles", "operation_ids": ["op-1"], "upstream_operation_ids": ["up-1"]}
+    },
+    {
+      "id": "submission-set-id-not-string",
+      "commitments": 1,
+      "body": {"request_id": "$REQUEST_ID", "submission_set_id": 42, "results": [{"commitment_index": 0, "operation_id": "op-1", "state": {"state": "accepted", "upstream_operation_id": "up-1"}}]},
+      "expect": {"outcome": "unknown"}
+    },
+    {
+      "id": "refusal-with-submission-set-id-not-string",
+      "commitments": 1,
+      "body": {"request_id": "$REQUEST_ID", "submission_set_id": 42, "results": [], "state": {"state": "pre_evaluation_rejected", "reason_code": "x", "message": "y"}},
+      "expect": {"outcome": "unknown"}
+    },
+    {
+      "id": "operation-id-blank",
+      "commitments": 1,
+      "body": {"request_id": "$REQUEST_ID", "results": [{"commitment_index": 0, "operation_id": " ", "state": {"state": "accepted", "upstream_operation_id": "up-1"}}]},
+      "expect": {"outcome": "unknown"}
+    },
+    {
+      "id": "operation-id-ascii-whitespace",
+      "commitments": 1,
+      "body": {"request_id": "$REQUEST_ID", "results": [{"commitment_index": 0, "operation_id": "\t\r\n\u000b\u000c ", "state": {"state": "accepted", "upstream_operation_id": "up-1"}}]},
+      "expect": {"outcome": "unknown"}
+    },
+    {
+      "id": "operation-id-next-line",
+      "commitments": 1,
+      "body": {"request_id": "$REQUEST_ID", "results": [{"commitment_index": 0, "operation_id": "\u0085", "state": {"state": "accepted", "upstream_operation_id": "up-1"}}]},
+      "expect": {"outcome": "handles", "operation_ids": ["\u0085"], "upstream_operation_ids": ["up-1"]}
+    },
+    {
+      "id": "operation-id-byte-order-mark",
+      "commitments": 1,
+      "body": {"request_id": "$REQUEST_ID", "results": [{"commitment_index": 0, "operation_id": "\ufeff", "state": {"state": "accepted", "upstream_operation_id": "up-1"}}]},
+      "expect": {"outcome": "handles", "operation_ids": ["\ufeff"], "upstream_operation_ids": ["up-1"]}
+    },
+    {
+      "id": "operation-id-unit-separator",
+      "commitments": 1,
+      "body": {"request_id": "$REQUEST_ID", "results": [{"commitment_index": 0, "operation_id": "\u001f", "state": {"state": "accepted", "upstream_operation_id": "up-1"}}]},
+      "expect": {"outcome": "handles", "operation_ids": ["\u001f"], "upstream_operation_ids": ["up-1"]}
+    },
+    {
+      "id": "whole-request-accepted",
+      "commitments": 1,
+      "body": {"request_id": "$REQUEST_ID", "results": [], "state": {"state": "accepted"}},
+      "expect": {"outcome": "unknown"}
+    },
+    {
+      "id": "whole-request-accepted-for-retry",
+      "commitments": 1,
+      "body": {"request_id": "$REQUEST_ID", "results": [], "state": {"state": "accepted_for_retry"}},
+      "expect": {"outcome": "unknown"}
+    },
+    {
+      "id": "whole-request-independent-ready",
+      "commitments": 1,
+      "body": {"request_id": "$REQUEST_ID", "results": [], "state": {"state": "independent_ready"}},
+      "expect": {"outcome": "unknown"}
+    },
+    {
+      "id": "whole-request-refusal",
+      "commitments": 1,
+      "body": {"request_id": "$REQUEST_ID", "results": [], "state": {"state": "pre_evaluation_rejected", "reason_code": "x", "message": "y"}},
+      "expect": {"outcome": "refused"}
+    },
+    {
+      "id": "whole-request-refusal-results-null",
+      "commitments": 1,
+      "body": {"request_id": "$REQUEST_ID", "results": null, "state": {"state": "insufficient_capacity", "required": "2", "available": "1", "missing": "1"}},
+      "expect": {"outcome": "refused"}
+    },
+    {
+      "id": "whole-request-refusal-results-absent",
+      "commitments": 1,
+      "body": {"request_id": "$REQUEST_ID", "state": {"state": "pre_evaluation_rejected", "reason_code": "x", "message": "y"}},
+      "expect": {"outcome": "refused"}
+    }
+  ]
+}

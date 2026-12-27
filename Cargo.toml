@@ -1,0 +1,73 @@
+# Copyright © 2025-2026 CERTCRYPT, Inc., its affiliates or licensors. All rights reserved.
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+
+[package]
+name = "certcrypt-sdk"
+version = "1.0.0"
+edition = "2021"
+rust-version = "1.87"
+authors = ["CERTCRYPT, Inc."]
+license = "Apache-2.0"
+description = "CERTCRYPT issuer-side SDK: canonical subjects, base certificates and capacity evidence that can reach Independent"
+readme = "README.md"
+repository = "https://github.com/CERTCRYPT/certcrypt-sdk-rust"
+homepage = "https://certcrypt.com"
+documentation = "https://docs.rs/certcrypt-sdk"
+keywords = ["certcrypt", "certificate", "ml-dsa", "post-quantum", "verification"]
+categories = ["cryptography"]
+# Repository tooling, not part of the library.
+exclude = [".github/", ".githooks/", ".gitignore", "scripts/"]
+
+[lib]
+name = "certcrypt"
+path = "src/lib.rs"
+
+[dependencies]
+# The protocol's wire format and signatures. The library names are the short
+# ones, so code reads `capacity_artifacts::…` and `capacity_verify::…`.
+capacity-artifacts = { package = "certcrypt-capacity-artifacts", version = "1" }
+capacity-verify = { package = "certcrypt-capacity-verify", version = "1" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha3 = "0.10"
+hex = "0.4"
+thiserror = "1"
+chrono = { version = "0.4", default-features = false, features = ["clock", "std"] }
+regex-lite = "0.1"
+base64 = "0.22"
+getrandom = { version = "0.2", features = ["std"] }
+url = "2"
+percent-encoding = "2"
+log = "0.4"
+# The node client: asynchronous, on tokio's timer and reqwest with rustls.
+tokio = { version = "1", features = ["time", "sync"] }
+reqwest = { version = "0.12", default-features = false, features = ["rustls-tls"] }
+# Same version and features as certcrypt-capacity-verify, so the signing key the
+# SDK derives is the type the protocol crates sign with.
+p256 = { version = "0.13", default-features = false, features = ["std", "ecdsa", "arithmetic", "pkcs8"] }
+
+# The protocol crates build from a certcrypt-protocol-core checkout next to
+# this repository.
+[patch.crates-io]
+certcrypt-capacity-artifacts = { path = "../certcrypt-protocol-core/crates/capacity-artifacts" }
+certcrypt-capacity-verify = { path = "../certcrypt-protocol-core/crates/capacity-verify" }
+
+[dev-dependencies]
+hex = "0.4"
+tokio = { version = "1", features = ["rt", "macros", "time", "sync", "net", "io-util"] }
+
+# The conformance suites hash large trees; optimized dependencies keep a debug
+# test run short without changing any byte the crate produces.
+[profile.dev.package."*"]
+opt-level = 2
